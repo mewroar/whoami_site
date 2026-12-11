@@ -1,61 +1,73 @@
 (() => {
-  const cats = window.GITAN_CATEGORIES || [];
-  const base = window.GITAN_BASE || "";
-  const total = cats.reduce((n, c) => n + c.games.length, 0);
+  const games = window.MY_GAMES || [];
+  const works = document.getElementById("works");
 
-  // 収録本数
-  const totalEl = document.getElementById("game-total");
-  if (totalEl) totalEl.textContent = total;
-
-  // ジャンルタブ + 一覧
-  const tabs = document.getElementById("tabs");
-  const grid = document.getElementById("game-grid");
-
-  const render = (id) => {
-    const list = id === "all" ? cats : cats.filter((c) => c.id === id);
-    grid.innerHTML = "";
-    for (const c of list) {
-      for (const g of c.games) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.className = "game";
-        a.dataset.cat = c.id;
-        a.href = base + encodeURIComponent(g.slug);
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.innerHTML = `<span class="game__cat"></span><span class="game__title"></span>`;
-        a.querySelector(".game__cat").textContent = c.name;
-        a.querySelector(".game__title").textContent = g.title;
-        li.appendChild(a);
-        grid.appendChild(li);
-      }
-    }
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const link = (cls, href, text) => {
+    const a = el("a", cls, text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  };
+  const padVisual = () => {
+    const v = el("div", "feature__visual");
+    v.setAttribute("aria-hidden", "true");
+    const pad = el("div", "pad");
+    pad.append(el("span", "pad__d"), el("span", "pad__a"), el("span", "pad__b"));
+    v.append(pad);
+    return v;
   };
 
-  const options = [{ id: "all", name: "すべて", count: total }].concat(
-    cats.map((c) => ({ id: c.id, name: c.name, count: c.games.length }))
-  );
-  options.forEach((o, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "tab";
-    b.role = "tab";
-    b.dataset.id = o.id;
-    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
-    b.innerHTML = `<span></span><small></small>`;
-    b.firstChild.textContent = o.name;
-    b.lastChild.textContent = o.count;
-    b.addEventListener("click", () => {
-      tabs.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t === b ? "true" : "false"));
-      render(o.id);
-    });
-    tabs.appendChild(b);
-  });
-  render("all");
+  if (works) {
+    if (games.length === 0) {
+      const n = el("article", "next");
+      n.append(el("p", "tag tag--magenta", "IN DEVELOPMENT"));
+      const h = el("h3", "next__title", "最初のゲーム、準備中");
+      const caret = el("span", "caret caret--inline");
+      caret.setAttribute("aria-hidden", "true");
+      h.append(caret);
+      n.append(h, el("p", "muted", "公開したら X と note でお知らせします。"));
+      works.append(n);
+    } else {
+      for (const g of games) {
+        const card = el("article", "feature");
+        if (g.image) {
+          const v = el("div", "feature__visual feature__visual--image");
+          const img = el("img");
+          img.src = g.image;
+          img.alt = g.title;
+          img.loading = "lazy";
+          v.append(img);
+          card.append(v);
+        } else {
+          card.append(padVisual());
+        }
+        const body = el("div", "feature__body");
+        const released = g.status === "released";
+        body.append(el("p", released ? "tag" : "tag tag--magenta", released ? "NOW PLAYING" : "IN DEVELOPMENT"));
+        const t = el("h3", "feature__title", g.title);
+        if (g.genre) t.append(el("span", "feature__kana", g.genre));
+        body.append(t);
+        if (g.description) body.append(el("p", null, g.description));
+        const acts = el("div", "feature__actions");
+        if (g.play) acts.append(link("btn btn--primary", g.play, "遊んでみる ↗"));
+        if (g.note) acts.append(link("btn", g.note, "開発記（note） ↗"));
+        if (acts.childElementCount) body.append(acts);
+        card.append(body);
+        works.append(card);
+      }
+    }
+  }
 
   // タイピング演出
   const typed = document.getElementById("typed");
-  const lines = ["access_denied_", "loading games...", `${total} games found.`, "ready_"];
+  const lines = ["access_denied_", "loading games...", games.length ? `${games.length} games found.` : "now building...", "ready_"];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (typed) {
     if (reduce) {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>/whoami — ゲーム開発ログ</title>
-  <meta name="description" content="40代エンジニア /whoami が、AIと一緒に作っているブラウザゲームの紹介サイト。ミニゲーム集 GitanGames ほか。">
+  <meta name="description" content="40代エンジニア /whoami が、AIと一緒に作っているゲームの紹介サイト。">
   <meta name="theme-color" content="#07071c">
 
   <meta property="og:type" content="website">
@@ -46,52 +46,17 @@
         <p class="hero__lead">AIと一緒に、ブラウザで遊べるゲームを作っています。</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#games">ゲームを見る</a>
-          <a class="btn" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">GitanGames で遊ぶ ↗</a>
+          <a class="btn" href="https://x.com/kurashi_items" target="_blank" rel="noopener">X で最新情報 ↗</a>
         </div>
       </div>
     </section>
 
     <!-- ===== GAMES ===== -->
     <section id="games" class="section">
-      <h2 class="section__title"><span class="muted">01</span> games<span class="section__ja">つくったゲーム</span></h2>
-
-      <article class="feature">
-        <div class="feature__visual" aria-hidden="true">
-          <div class="pad">
-            <span class="pad__d"></span><span class="pad__a"></span><span class="pad__b"></span>
-          </div>
-          <span class="feature__count"><b id="game-total">64</b>本</span>
-        </div>
-        <div class="feature__body">
-          <p class="tag">NOW PLAYING</p>
-          <h3 class="feature__title">GitanGames <span class="feature__kana">ギタンゲームズ</span></h3>
-          <p>パズル・アクション・対戦・知育のミニゲーム集。登録なしでそのまま遊べて、登録するとランキングで記録を競えます。</p>
-          <ul class="feature__points">
-            <li>ブラウザだけで遊べる・ゲスト参加OK</li>
-            <li>パスキーでログイン、パスワード不要</li>
-            <li>毎日3つの難易度で出題される「デイリーチャレンジ」</li>
-            <li>コインを集めて盤面の色や新しいゲームと交換</li>
-          </ul>
-          <div class="feature__actions">
-            <a class="btn btn--primary" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">遊んでみる ↗</a>
-            <a class="btn" href="https://note.com/whoami_imaohw/n/n89c7244a3cc8" target="_blank" rel="noopener">開発記（note） ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="catalog">
-        <div class="catalog__head">
-          <h3 class="catalog__title"><span class="muted">&gt;</span> ls ./gitangames/</h3>
-          <div class="tabs" role="tablist" aria-label="ジャンル" id="tabs"></div>
-        </div>
-        <ul class="game-grid" id="game-grid"></ul>
-      </div>
-
-      <article class="next">
-        <p class="tag tag--magenta">IN DEVELOPMENT</p>
-        <h3 class="next__title">次回作、準備中<span class="caret caret--inline" aria-hidden="true"></span></h3>
-        <p class="muted">新しいゲームは X と note でお知らせします。</p>
-      </article>
+      <h2 class="section__title"><span class="muted">01</span> games<span class="section__ja">つくっているゲーム</span></h2>
+      <p class="section__lead">自分の作品として作っているゲームを、ここで紹介していきます。</p>
+      <!-- 中身は js/games.js の MY_GAMES から表示されます -->
+      <div class="works" id="works"></div>
     </section>
 
     <!-- ===== ABOUT ===== -->
@@ -132,7 +97,7 @@ AIと一緒にゲームを作っています。
         </a>
         <a class="link-card" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">
           <span class="link-card__icon link-card__icon--game" aria-hidden="true">▶</span>
-          <span class="link-card__text"><b>GitanGames</b><small>ミニゲーム集</small></span>
+          <span class="link-card__text"><b>GitanGames</b><small>制作を担当したミニゲーム集</small></span>
         </a>
       </div>
     </section>

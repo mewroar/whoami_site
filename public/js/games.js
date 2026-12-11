@@ -1,95 +1,15 @@
-// GitanGames の収録ゲーム一覧。
-// ゲームを追加したら、該当するジャンルの games に { slug, title } を足すだけでOK。
-// slug は https://gitan.dev/gitangames/games/<slug> の <slug> 部分。
-window.GITAN_BASE = "https://gitan.dev/gitangames/games/";
-
-window.GITAN_CATEGORIES = [
-  {
-    id: "learn",
-    name: "学びと発見",
-    games: [
-      { slug: "cardquiz", title: "どれかなカードクイズ" },
-      { slug: "concentration", title: "神経衰弱" },
-      { slug: "glimpse", title: "いまのなに！？" },
-      { slug: "junban", title: "じゅんばんタップ" },
-      { slug: "nazotte", title: "なぞってぼうけん" },
-      { slug: "onaji", title: "おなじどうぶつさがし" },
-      { slug: "otozukan", title: "おとあてずかん" },
-      { slug: "pittari", title: "ぴったりストップ" },
-      { slug: "regi", title: "レジ打ちパニック ～おつり、あってる？～" },
-      { slug: "sommelier", title: "色のソムリエ" },
-      { slug: "voice", title: "ちょうどいい声チャレンジ" },
-    ],
-  },
-  {
-    id: "action",
-    name: "かんたん・アクション",
-    games: [
-      { slug: "catcher", title: "ゆらゆらキャッチ" },
-      { slug: "daruma", title: "だるま一刀" },
-      { slug: "fukuwarai", title: "めかくし福笑い" },
-      { slug: "harapeko", title: "はらぺこ大行進！おやつの城をまもれ" },
-      { slug: "hockey", title: "スマッシュエアホッケー" },
-      { slug: "hunter", title: "ハンターアカデミー" },
-      { slug: "jintori", title: "ぬりぬり陣取り合戦" },
-      { slug: "kajuen", title: "ぽよんと届けて！空の果樹園" },
-      { slug: "kakurenbo", title: "みーつけた！どきどきかくれんぼ" },
-      { slug: "kamizumo", title: "トントン紙相撲" },
-      { slug: "kane", title: "きみを送る鐘" },
-      { slug: "karakuri", title: "からくり屋敷の大脱出" },
-      { slug: "koma", title: "コマ名人への道" },
-      { slug: "kujira", title: "すきまをぬけて！くじら風船" },
-      { slug: "kyokugen", title: "極限回避" },
-      { slug: "minigolf", title: "ころころパターの島" },
-      { slug: "mochitsuki", title: "ぺったん餅つき大会" },
-      { slug: "munyu", title: "むにゅっと！スライムジャンプ" },
-      { slug: "nyanko", title: "にゃんこダッシュ" },
-      { slug: "obake", title: "おばけチャンピオン" },
-      { slug: "otedama", title: "ころころお手玉" },
-      { slug: "passpass", title: "ドキドキ！パスパスリレー" },
-      { slug: "penguin", title: "つるつる！ペンギン氷原レース" },
-      { slug: "pinball", title: "ワンダーピンボール" },
-      { slug: "poyon", title: "びっくりポヨン" },
-      { slug: "quickdraw", title: "ガマンガンマン" },
-      { slug: "setsuna", title: "セツナモン" },
-      { slug: "shinkai", title: "ライトで照らせ！深海たんけん船" },
-      { slug: "shiwake", title: "しわけマスター" },
-      { slug: "snake", title: "ヘビゲーム" },
-      { slug: "takoage", title: "願いよ届け！大空たこあげ" },
-      { slug: "tower", title: "ぐらぐら！宇宙までタワー" },
-      { slug: "typing", title: "タイピング艦長" },
-      { slug: "yatai", title: "縁日屋台てんてこまい" },
-    ],
-  },
-  {
-    id: "puzzle",
-    name: "ひらめきパズル",
-    games: [
-      { slug: "2048", title: "2048" },
-      { slug: "dwarf", title: "ひげドワーフの宝ほり坑道" },
-      { slug: "fifteen-puzzle", title: "15 パズル" },
-      { slug: "hakoiri-musume", title: "箱入り娘" },
-      { slug: "hanoi", title: "ハノイの塔" },
-      { slug: "hitblow", title: "ヒット＆ブロー" },
-      { slug: "maigo", title: "まいごのこねこ" },
-      { slug: "minesweeper", title: "マインスイーパー" },
-      { slug: "nimotsu", title: "荷物運びパズル" },
-      { slug: "nonogram", title: "ノノグラム" },
-    ],
-  },
-  {
-    id: "versus",
-    name: "じっくり対戦",
-    games: [
-      { slug: "bakashi", title: "たぬきとキツネの化かし合戦" },
-      { slug: "gomoku", title: "五目並べ" },
-      { slug: "hanetsuki", title: "厄はらい羽根つき" },
-      { slug: "koikoi", title: "花札こいこい" },
-      { slug: "mahjong", title: "麻雀" },
-      { slug: "ohajiki", title: "はじいて指きり" },
-      { slug: "poker", title: "ポーカー" },
-      { slug: "reversi", title: "リバーシ" },
-      { slug: "shogi", title: "将棋" },
-    ],
-  },
+// 自分のゲームの一覧。上から順に表示されます。
+// 1本もないときは「準備中」の枠が出ます。
+//
+// 追加するときは、下の例をコピーして [] の中に入れてください。
+// {
+//   title: "ゲームの名前",
+//   status: "dev",              // "dev"=開発中 / "released"=公開中
+//   genre: "パズル",
+//   description: "どんなゲームかを1〜2文で。",
+//   image: "/assets/games/xxx.png",  // なくてもOK（ないとコントローラーの絵）
+//   play: "https://...",             // 遊べるURL（なくてもOK）
+//   note: "https://note.com/...",    // 開発記（なくてもOK）
+// },
+window.MY_GAMES = [
 ];
