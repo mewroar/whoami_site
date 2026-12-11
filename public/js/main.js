@@ -15,6 +15,12 @@
     a.rel = "noopener";
     return a;
   };
+  // YouTube のURL（watch?v= / youtu.be / shorts / embed）か動画IDから動画IDを取り出す
+  const youtubeId = (s) => {
+    if (!s) return null;
+    const m = String(s).trim().match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})|^([\w-]{11})$/);
+    return m ? m[1] || m[2] : null;
+  };
   const padVisual = () => {
     const v = el("div", "feature__visual");
     v.setAttribute("aria-hidden", "true");
@@ -37,7 +43,19 @@
     } else {
       for (const g of games) {
         const card = el("article", "feature");
-        if (g.image) {
+        const ytId = youtubeId(g.youtube);
+        if (ytId) {
+          const v = el("div", "feature__visual feature__visual--image");
+          const f = el("iframe");
+          f.src = `https://www.youtube-nocookie.com/embed/${ytId}`;
+          f.title = `${g.title} トレーラー`;
+          f.loading = "lazy";
+          f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          f.referrerPolicy = "strict-origin-when-cross-origin";
+          f.allowFullscreen = true;
+          v.append(f);
+          card.append(v);
+        } else if (g.image) {
           const v = el("div", "feature__visual feature__visual--image");
           const img = el("img");
           img.src = g.image;
