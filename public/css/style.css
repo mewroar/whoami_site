@@ -203,13 +203,24 @@ img { max-width: 100%; display: block; }
 .feature__visual--image { background: #000; }
 .feature__visual--image::before { display: none; }
 .feature__visual--image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-.feature__visual--image iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .feature__body { padding: clamp(24px, 4vw, 40px); }
 .feature__title { margin: 0 0 0.5em; font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.2; }
 .feature__kana { display: block; margin-top: 0.3em; font-family: var(--mono); font-size: 0.85rem; font-weight: 400; color: var(--muted); letter-spacing: 0.15em; }
 .feature__body p { margin: 0 0 1.4em; }
 .feature__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ===== MOVIES ===== */
+.movies { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+.movie {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 24px 60px -30px rgba(224, 64, 224, 0.45);
+}
+.movie__frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.movie__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.movie__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.movie__title { margin: 0; font-size: 1rem; font-weight: 500; }
+.movie__game { flex: none; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--magenta); }
 
 /* ===== NEXT ===== */
 .next {

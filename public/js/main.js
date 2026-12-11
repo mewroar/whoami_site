@@ -43,19 +43,7 @@
     } else {
       for (const g of games) {
         const card = el("article", "feature");
-        const ytId = youtubeId(g.youtube);
-        if (ytId) {
-          const v = el("div", "feature__visual feature__visual--image");
-          const f = el("iframe");
-          f.src = `https://www.youtube-nocookie.com/embed/${ytId}`;
-          f.title = `${g.title} トレーラー`;
-          f.loading = "lazy";
-          f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          f.referrerPolicy = "strict-origin-when-cross-origin";
-          f.allowFullscreen = true;
-          v.append(f);
-          card.append(v);
-        } else if (g.image) {
+        if (g.image) {
           const v = el("div", "feature__visual feature__visual--image");
           const img = el("img");
           img.src = g.image;
@@ -79,6 +67,35 @@
         if (acts.childElementCount) body.append(acts);
         card.append(body);
         works.append(card);
+      }
+    }
+  }
+
+  // movies 欄
+  const movies = (window.MY_MOVIES || []).filter((m) => youtubeId(m.youtube));
+  const moviesSec = document.getElementById("movies");
+  const moviesList = document.getElementById("movies-list");
+  if (moviesSec && moviesList) {
+    if (movies.length === 0) {
+      moviesSec.hidden = true;
+      document.querySelectorAll('a[href="#movies"]').forEach((a) => (a.hidden = true));
+    } else {
+      for (const m of movies) {
+        const card = el("article", "movie");
+        const frame = el("div", "movie__frame");
+        const f = el("iframe");
+        f.src = `https://www.youtube-nocookie.com/embed/${youtubeId(m.youtube)}`;
+        f.title = m.title;
+        f.loading = "lazy";
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.allowFullscreen = true;
+        frame.append(f);
+        const cap = el("div", "movie__cap");
+        cap.append(el("h3", "movie__title", m.title));
+        if (m.game) cap.append(el("span", "movie__game", m.game));
+        card.append(frame, cap);
+        moviesList.append(card);
       }
     }
   }
