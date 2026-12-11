@@ -56,7 +56,7 @@
         body.append(t);
         if (g.description) body.append(el("p", null, g.description));
         const acts = el("div", "feature__actions");
-        if (g.play) acts.append(link("btn btn--primary", g.play, "遊んでみる ↗"));
+        if (g.play) acts.append(link("btn btn--primary", g.play, `${g.playLabel || "遊んでみる"} ↗`));
         if (g.note) acts.append(link("btn", g.note, "note の記事 ↗"));
         if (acts.childElementCount) body.append(acts);
         card.append(body);
