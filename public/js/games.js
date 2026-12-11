@@ -9,7 +9,7 @@
 //   description: "どんなゲームかを1〜2文で。",
 //   image: "/assets/games/xxx.png",  // なくてもOK（ないとコントローラーの絵）
 //   play: "https://...",             // 遊べるURL（なくてもOK）
-//   note: "https://note.com/...",    // 開発記（なくてもOK）
+//   note: "https://note.com/...",    // 関連する note 記事（なくてもOK）
 // },
 window.MY_GAMES = [
 ];

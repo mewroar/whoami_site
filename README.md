@@ -23,4 +23,8 @@ python -m http.server 8788 -d public
 
 https://whoami.mewroar32.workers.dev/
 
-Cloudflare Workers（静的アセット）で GitHub と連携済み。`main` に push すると自動で公開されます。
+Cloudflare Workers（静的アセット）。このフォルダで次を実行すると公開されます（Node.js が必要）。
+
+```
+npx wrangler deploy
+```
