@@ -20,7 +20,7 @@ window.MY_GAMES = [
     genre: "1-bit アクションRPG / Arduboy",
     description: "黒い霧に覆われた小さな島を解放する、Arduboy 用の 1-bit アクションRPG。",
     image: "/assets/games/sakatejima.png",
-    youtube: "", // ← トレーラーをアップしたら YouTube のURLを入れる
+    youtube: "https://youtu.be/NnwIbyLI0lU",
     play: "https://whoami-imaohw.itch.io/sakatejima",
     playLabel: "itch.io で入手",
   },
