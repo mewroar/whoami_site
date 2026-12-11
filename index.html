@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>/whoami — ゲーム開発ログ</title>
+  <meta name="description" content="40代エンジニア /whoami が、AIと一緒に作っているブラウザゲームの紹介サイト。ミニゲーム集 GitanGames ほか。">
+  <meta name="theme-color" content="#07071c">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="/whoami — ゲーム開発ログ">
+  <meta property="og:description" content="AIと一緒に作っているブラウザゲームの紹介サイト。">
+  <meta property="og:image" content="/assets/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kurashi_items">
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top"><span class="prompt">$</span> whoami<span class="caret" aria-hidden="true"></span></a>
+    <nav class="nav__links" aria-label="メインメニュー">
+      <a href="#games">games</a>
+      <a href="#about">about</a>
+      <a href="#links">links</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="hero__id">ID://UNKNOWN</p>
+        <h1 class="hero__title glitch" data-text="$ whoami">$ whoami</h1>
+        <p class="hero__type"><span class="muted">&gt;</span> <span id="typed"></span><span class="caret caret--inline" aria-hidden="true"></span></p>
+        <p class="hero__lead">AIと一緒に、ブラウザで遊べるゲームを作っています。</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#games">ゲームを見る</a>
+          <a class="btn" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">GitanGames で遊ぶ ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GAMES ===== -->
+    <section id="games" class="section">
+      <h2 class="section__title"><span class="muted">01</span> games<span class="section__ja">つくったゲーム</span></h2>
+
+      <article class="feature">
+        <div class="feature__visual" aria-hidden="true">
+          <div class="pad">
+            <span class="pad__d"></span><span class="pad__a"></span><span class="pad__b"></span>
+          </div>
+          <span class="feature__count"><b id="game-total">64</b>本</span>
+        </div>
+        <div class="feature__body">
+          <p class="tag">NOW PLAYING</p>
+          <h3 class="feature__title">GitanGames <span class="feature__kana">ギタンゲームズ</span></h3>
+          <p>パズル・アクション・対戦・知育のミニゲーム集。登録なしでそのまま遊べて、登録するとランキングで記録を競えます。</p>
+          <ul class="feature__points">
+            <li>ブラウザだけで遊べる・ゲスト参加OK</li>
+            <li>パスキーでログイン、パスワード不要</li>
+            <li>毎日3つの難易度で出題される「デイリーチャレンジ」</li>
+            <li>コインを集めて盤面の色や新しいゲームと交換</li>
+          </ul>
+          <div class="feature__actions">
+            <a class="btn btn--primary" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">遊んでみる ↗</a>
+            <a class="btn" href="https://note.com/whoami_imaohw/n/n89c7244a3cc8" target="_blank" rel="noopener">開発記（note） ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="catalog">
+        <div class="catalog__head">
+          <h3 class="catalog__title"><span class="muted">&gt;</span> ls ./gitangames/</h3>
+          <div class="tabs" role="tablist" aria-label="ジャンル" id="tabs"></div>
+        </div>
+        <ul class="game-grid" id="game-grid"></ul>
+      </div>
+
+      <article class="next">
+        <p class="tag tag--magenta">IN DEVELOPMENT</p>
+        <h3 class="next__title">次回作、準備中<span class="caret caret--inline" aria-hidden="true"></span></h3>
+        <p class="muted">新しいゲームは X と note でお知らせします。</p>
+      </article>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section">
+      <h2 class="section__title"><span class="muted">02</span> about<span class="section__ja">つくっている人</span></h2>
+      <div class="about">
+        <img class="about__icon" src="/assets/icon-400.jpg" width="200" height="200" alt="/whoami のアイコン">
+        <div class="terminal">
+          <div class="terminal__bar"><i></i><i></i><i></i><span>~/whoami</span></div>
+          <pre class="terminal__body"><span class="c">$</span> cat profile.txt
+<span class="k">name</span>   : /whoami
+<span class="k">job</span>    : 40代の IT エンジニア
+<span class="k">career</span> : 管理職からコードを書く側へ
+<span class="k">tools</span>  : C# / PHP / Claude Code
+<span class="k">like</span>   : 効率化・暮らしの工夫・ゲームづくり
+
+<span class="c">$</span> cat message.txt
+作れないまま年を取るはずだった私が、
+AIと一緒にゲームを作っています。
+遊んでもらえたらうれしいです。</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LINKS ===== -->
+    <section id="links" class="section">
+      <h2 class="section__title"><span class="muted">03</span> links<span class="section__ja">リンク</span></h2>
+      <div class="links">
+        <a class="link-card" href="https://x.com/kurashi_items" target="_blank" rel="noopener">
+          <span class="link-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+          </span>
+          <span class="link-card__text"><b>X</b><small>@kurashi_items</small></span>
+        </a>
+        <a class="link-card" href="https://note.com/whoami_imaohw" target="_blank" rel="noopener">
+          <span class="link-card__icon link-card__icon--note" aria-hidden="true">n</span>
+          <span class="link-card__text"><b>note</b><small>開発記・暮らしの記録</small></span>
+        </a>
+        <a class="link-card" href="https://gitan.dev/gitangames/" target="_blank" rel="noopener">
+          <span class="link-card__icon link-card__icon--game" aria-hidden="true">▶</span>
+          <span class="link-card__text"><b>GitanGames</b><small>ミニゲーム集</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="muted">&gt;</span> access_granted_ <span class="muted">/</span> &copy; <span id="year">2026</span> /whoami</p>
+  </footer>
+
+  <script src="/js/games.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
